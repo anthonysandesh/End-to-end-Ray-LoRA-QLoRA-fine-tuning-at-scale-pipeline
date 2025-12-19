@@ -1,0 +1,23 @@
+run_id: "demo-eval"
+seed: 42
+data_path: "artifacts/data/demo-lora/filtered.jsonl"
+base_model: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+adapter_path: "artifacts/models/demo-lora/checkpoint-final"
+num_samples: 20
+max_new_tokens: 128
+temperature: 0.7
+judge_model: "gpt-3.5-turbo"
+local_judge_model: "sshleifer/tiny-gpt2"
+openai_api_base: null
+tracking:
+  backend: "mlflow"
+  experiment_name: "rlfp-demo"
+  mlflow_tracking_uri: "file:./artifacts/mlruns"
+  wandb_project: "rlfp-demo"
+  wandb_entity: null
+cost:
+  gpu_type: "A10"
+  gpu_cost_map:
+    A10: 0.6
+    A100: 3.2
+    L4: 0.35

@@ -1,0 +1,54 @@
+run_id: "demo-qlora"
+seed: 42
+data:
+  dataset_name: "tatsu-lab/alpaca"
+  data_file: null
+  split: "train"
+  limit: 200
+  min_prompt_tokens: 5
+  max_prompt_tokens: 256
+  min_response_tokens: 5
+  max_response_tokens: 256
+  dedup: true
+  output_dir: "artifacts/data"
+train:
+  model_name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  strategy: "qlora"
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 1.5e-4
+  weight_decay: 0.0
+  max_seq_length: 512
+  warmup_ratio: 0.03
+  logging_steps: 5
+  save_steps: 50
+  num_workers: 1
+  use_gpu: true
+  resources_per_worker: null
+  output_dir: "artifacts/models"
+  merge_adapters: false
+  qlora:
+    r: 32
+    alpha: 16
+    dropout: 0.05
+    bits: 4
+tracking:
+  backend: "mlflow"
+  experiment_name: "rlfp-demo"
+  mlflow_tracking_uri: "file:./artifacts/mlruns"
+  wandb_project: "rlfp-demo"
+  wandb_entity: null
+cost:
+  gpu_type: "A10"
+  gpu_cost_map:
+    A10: 0.6
+    A100: 3.2
+    L4: 0.35
+eval:
+  sample_size: 20
+  max_new_tokens: 128
+  temperature: 0.7
+  judge_model: "gpt-3.5-turbo"
+  local_judge_model: "sshleifer/tiny-gpt2"
+  openai_api_base: null

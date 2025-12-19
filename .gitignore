@@ -1,0 +1,10 @@
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+.DS_Store
+artifacts/
+wandb/
+mlruns/
+*.log
+.env
